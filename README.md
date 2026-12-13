@@ -53,7 +53,7 @@
 ## Live Demo
 
 Жива версія додатку, опублікована в інтернеті:
-**[https://reshetovadarina.github.io/travelweatherplanner/]**
+**[https://reshetovadarina.github.io/travel-weather-planner/]**
 
 ---
 
