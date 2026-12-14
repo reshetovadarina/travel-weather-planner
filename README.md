@@ -1,65 +1,65 @@
 # Travel Weather Planner
 
-Сучасний, легкий та повністю адаптивний вебдодаток для планування подорожей із можливістю перевірки поточної погоди в реальному часі та збереженням у персональний wishlist.
+A modern, lightweight, and fully responsive web app for planning trips with real-time weather checks and saving destinations to a personal wishlist.
 
 ---
 
-## Демонстрація роботи (Анімація)
+## Demo (Animation)
 
-![Демонстрація роботи Travel Weather Planner](https://github.com/reshetovadarina/travelweatherplanner/blob/main/travelweatherplanner.gif)
-
----
-
-## Список можливостей
-
-- **Пошук та перевірка погоди:** Знаходить та відображає 6 метеорологічних метрик (температуру, відчуття як, вологість, тиск, швидкість вітру та опис хмарності).
-- **Wishlist (Додавання та збереження):** Успішно знайдений погодний запит відкриває форму планування, дозволяючи зберегти місто в окрему стрічку карток.
-- **Календар та персональні нотатки:** Додаток дозволяє обрати майбутню дату поїздки (минулі дні автоматично блокуються в календарі) та зафіксувати власні wishlist-нотатки.
-- **Постійне автономне зберігання:** Усі додані картки зберігаються в `localStorage` браузера та залишаються доступними після оновлення сторінки.
-- **Динамічне оновлення DOM:** Стрічка планів оновлюється локально — додавання нових міст або натискання кнопки «Видалити» миттєво змінює інтерфейс без перезавантаження всієї сторінки.
-- **Індикатор завантаження:** Під час запиту до сервера кнопка пошуку змінює стан на «Завантаження...» із анімованим спінером, захищаючи форму від повторних кліків.
-- **Локальна валідація та обробка помилок:** Додаток валідує порожнє введення, короткі назв та кирилицю, а також перехоплює помилку 404, якщо вказаного міста не існує на карті OpenWeatherMap.
+![Travel Weather Planner Demo](https://github.com/reshetovadarina/travelweatherplanner/blob/main/travelweatherplanner.gif)
 
 ---
 
-## Технологічний стек
+## Features
 
-- **HTML5** — семантична розмітка елементів та структура форм.
-- **CSS3** — двоколонкова сітка (CSS Grid, Flexbox), змінні (`:root`), плавні переходи (`transition`), анімації та адаптивні медіазапити.
-- **Vanilla JS (ES6+)** — чистий JavaScript без використання сторонніх фреймворків.
-- **ES Modules** — модульна архітектура розділення логіки за допомогою нативних інструкцій `import/export`.
-- **OpenWeatherMap API** — офіційний асинхронний ендпоінт (`/data/2.5/weather`) для отримання поточних супутникових погодних даних.
+- **Weather Search & Check:** Finds and displays 6 weather metrics (temperature, feels-like temperature, humidity, pressure, wind speed, and cloud description).
+- **Wishlist (Add & Save):** A successful weather search opens a planning form, allowing you to save the city to a separate card feed.
+- **Calendar & Personal Notes:** Lets you pick a future trip date (past dates are automatically blocked in the calendar) and add your own wishlist notes.
+- **Persistent Local Storage:** All saved cards are stored in the browser's `localStorage` and remain available after reloading the page.
+- **Dynamic DOM Updates:** The plans feed updates locally — adding new cities or clicking the "Delete" button changes the interface instantly without reloading the page.
+- **Loading Indicator:** During server requests, the search button changes to "Loading..." with an animated spinner, preventing duplicate clicks.
+- **Local Validation & Error Handling:** Validates empty inputs, short city names, and non-Latin characters, and catches 404 errors if the entered city does not exist in OpenWeatherMap.
 
 ---
 
-## Структура проєкту
+## Tech Stack
 
-Проєкт має модульну файлову архітектуру з чітким розмежуванням обов'язків:
+- **HTML5** — semantic markup and form structure.
+- **CSS3** — two-column layout (CSS Grid, Flexbox), variables (`:root`), smooth transitions (`transition`), animations, and responsive media queries.
+- **Vanilla JS (ES6+)** — pure JavaScript without third-party frameworks.
+- **ES Modules** — modular architecture splitting logic using native `import/export` statements.
+- **OpenWeatherMap API** — official asynchronous endpoint (`/data/2.5/weather`) for fetching current weather data.
 
-- `index.html` — єдиний HTML-файл у корені, що задає базову структуру додатку та елементів форм.
-- `eslint.config.js` — конфігурація лінтера ESLint для автоматичного статичного аналізу та контролю якості JS-коду.
-- `.prettierrc` — правила автоматичного форматування стилю коду (відступи, крапки з комою, лапки) через Prettier.
-- `package.json` — конфігураційний файл менеджера npm, що містить список встановлених інструментів розробки та скрипти запуску.
-- `.gitignore` — файл виключення, що блокує потрапляння в репозиторій системного сміття (`.DS_Store`, `.vscode/`, `node_modules/`).
-- `css/style.css` — стилі оформлення Clean & Soft Travel UI, анімації, ефекти ховерів та адаптивні медіазапити.
-- `js/script.js` — головна точка входу, яка координує роботу двох форм та запускає первинне завантаження даних.
-- `js/api.js` — модуль асинхронних запитів до OpenWeatherMap API з нативним спливанням помилок та switch-функцією обробки HTTP-статусів.
-- `js/validation.js` — модуль локальної ізольованої перевірки полів вводу (назва міста латиницею, майбутня дата в календарі).
-- `js/renderer.js` — модуль відображення інтерфейсу (UI), відображення карток погоди, списку планів та точкового виведення помилок.
-- `js/storage.js` — модуль управління даними (запис, завантаження та фільтрація масивів у `localStorage` браузера).
+---
+
+## Project Structure
+
+The project follows a modular file architecture with a clear separation of concerns:
+
+- `index.html` — the single HTML file in the root folder that defines the basic app layout and forms.
+- `eslint.config.js` — ESLint configuration for automatic code analysis and JavaScript quality checks.
+- `.prettierrc` — Prettier rules for automatic code formatting (indentation, semicolons, quotes).
+- `package.json` — npm configuration file listing installed development tools and run scripts.
+- `.gitignore` — ignore file that keeps system and temporary files (`.DS_Store`, `.vscode/`, `node_modules/`) out of the repository.
+- `css/style.css` — Clean & Soft Travel UI styles, animations, hover effects, and responsive media queries.
+- `js/script.js` — main entry point that coordinates both forms and triggers initial data loading.
+- `js/api.js` — module for asynchronous requests to the OpenWeatherMap API with error handling and a `switch` statement for HTTP status codes.
+- `js/validation.js` — module for isolated input validation (Latin characters for city names, future dates in the calendar).
+- `js/renderer.js` — UI rendering module that displays weather cards, the plans list, and targeted error messages.
+- `js/storage.js` — data management module (saving, loading, and filtering arrays in the browser's `localStorage`).
 
 ---
 
 ## Live Demo
 
-Жива версія додатку, опублікована в інтернеті:
+Live version of the app hosted online:  
 **[https://reshetovadarina.github.io/travel-weather-planner/]**
 
 ---
 
-## Примітка про API-ключ
+## Note on the API Key
 
-У файлі `js/api.js` відкрито прописано безкоштовний навчальний ключ доступу `995dd282529ced4808cb6801f4e1123c` для OpenWeatherMap API.
+The `js/api.js` file publicly includes a free learning API key (`995dd282529ced4808cb6801f4e1123c`) for the OpenWeatherMap API.
 
-**Чому він лежить у репозиторії?**
-Цей проєкт є повністю клієнтським додатком (Client-Side Application) без власної серверної частини (Backend). Оскільки авторизація відбувається повністю на стороні клієнта у вашому браузері, приховати ключ за допомогою серверних змінних оточення (`.env`) у даній архітектурі технічно неможливо. Даний ключ є демонстраційним, має суворі безкоштовні ліміти на кількість запитів за хвилину і не містить жодних платіжних або приватних даних розробника.
+**Why is it stored in the repository?**  
+This project is a purely client-side application without a backend server. Because authorization happens entirely on the client side in your browser, hiding the key using server environment variables (`.env`) is technically impossible in this architecture. This key is for demo purposes only, has strict free-tier limits on requests per minute, and contains no billing or private developer data.
