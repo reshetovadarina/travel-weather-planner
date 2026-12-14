@@ -53,7 +53,7 @@ The project follows a modular file architecture with a clear separation of conce
 ## Live Demo
 
 Live version of the app hosted online:  
-**[https://reshetovadarina.github.io/travel-weather-planner/]**
+https://reshetovadarina.github.io/travel-weather-planner/
 
 ---
 
